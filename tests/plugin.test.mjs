@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const PLUGIN = join(dirname(fileURLToPath(import.meta.url)), '..', 'valsym-verify');
 const SCRIPTS = join(PLUGIN, 'skills', 'valsym-verify', 'scripts');
 const node = (file, args, opts = {}) => spawnSync(process.execPath, [file, ...args], { encoding: 'utf8', ...opts });
-// Temp folders are removed when the run ends; this works on Node 18 too.
+// Temp folders are removed when the run ends; this works on every Node version.
 const temps = [];
 process.on('exit', () => { for (const d of temps) rmSync(d, { recursive: true, force: true }); });
 const git = (cwd, ...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...a], { cwd, stdio: 'ignore' });

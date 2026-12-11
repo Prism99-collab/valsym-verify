@@ -26,7 +26,7 @@ Each review cost about 20k tokens. The reviewer rated one planted blocker (an up
 /plugin install valsym-verify@valsym
 ```
 
-Start a new session in a git repo and run `/valsym`. Needs Node 18+ and git.
+Start a new session in a git repo and run `/valsym`. Needs Node 20+ and git.
 
 ## Use
 
