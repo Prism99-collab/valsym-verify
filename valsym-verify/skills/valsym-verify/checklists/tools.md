@@ -11,10 +11,10 @@ Choose from what is loaded in this session (skills, plugins, MCP tools, commands
 | Secrets | `gitleaks` on PATH | `node scripts/secrets.mjs` | never skipped |
 | Dead code | knip / ts-prune (TS), vulture (Python), .NET analyzers IDE0051 and IDE0052 | Grep for references in the verifier | reviewer only |
 | Static security | semgrep on PATH | reviewer only | reviewer only |
-| Live site QA (deployed URL) | `firecrawl-qa` skill | Playwright against the URL | Live web check = not checked |
-| Accessibility | `better-accessibility` skill | Playwright snapshot: alt text, labels | reviewer only |
-| Second opinion on security | `/security-review` (ship mode only) | valsym-verifier only | reviewer only |
-| Second opinion on bloat | `ponytail-review` skill (ship mode only) | valsym-verifier only | reviewer only |
+| Live site QA (deployed URL) | A web QA skill, if one is installed | Playwright against the URL | Live web check = not checked |
+| Accessibility | An accessibility skill, or axe through the browser tool | Playwright snapshot: alt text, labels | reviewer only |
+| Second opinion on security | `/security-review`, built into Claude Code (ship mode only) | valsym-verifier only | reviewer only |
+| Second opinion on bloat | Any code-review skill or command loaded in the session (ship mode only) | valsym-verifier only | reviewer only |
 
 Second opinions add findings to the same list: each still needs `path:line` and evidence, and the main session confirms BLOCKER and MAJOR the same way.
 

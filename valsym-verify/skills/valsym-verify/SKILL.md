@@ -76,6 +76,6 @@ The gate hook blocks only `git push` to the default branch and `gh release creat
 - Review the diff, not the repo. Read a whole file only when a hunk needs its context.
 - Load only the checklists that match the detected types.
 - Screenshots only of screens the change touches: one size in full mode, both sizes in ship.
-- Second opinions (`/security-review`, `ponytail-review`) run in ship mode only.
+- Second opinions (`/security-review` and any code-review skill in the session) run in ship mode only.
 - Rounds 2 and 3: confirm fixes yourself by rereading the changed lines and re-running the failed command; call the verifier again only if a fix added new code beyond the cited lines.
 - Never read a whole file to write a map purpose or to judge a hunk when 40 lines around it answer the question.
