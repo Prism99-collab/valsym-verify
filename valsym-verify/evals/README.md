@@ -19,8 +19,15 @@ Pass: at least 9 of 10 planted defects found and every BLOCKER found.
     node <plugin>/evals/score.mjs none findings.txt
 Pass: 0 BLOCKER or MAJOR, at most 2 MINOR.
 
-## 4. Gate and hook test
-Run the cases in `gate-cases.md` with the plugin installed. Every case must give the listed result.
+## 4. Gate, hooks and scripts
+Automated: `node --test tests/plugin.test.mjs` from the repository root. CI runs it on every push.
 
 ## 5. Cost check
-Note the token count Claude Code shows for a quick and a full run on the seeded fixture, and keep the numbers in this file. A later change that raises them by more than 30% needs a reason.
+Note the tokens the reviewer used on each fixture. A later change that raises them by more than 30% needs a reason.
+
+## Last results (1.0.0, reviewer on Sonnet)
+
+| Fixture | Result | Reviewer tokens |
+| --- | --- | --- |
+| seeded | 10/10 found, all 4 blockers found, 0 false positives (one planted blocker rated major) | about 21k |
+| clean | 0 findings | about 19k |

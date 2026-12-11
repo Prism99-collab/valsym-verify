@@ -1,0 +1,24 @@
+name: test
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [18, 22]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check every script
+        shell: bash
+        run: for f in $(find valsym-verify -name '*.mjs'); do node --check "$f"; done
+      - name: Manifests parse
+        shell: bash
+        run: for f in .claude-plugin/marketplace.json valsym-verify/.claude-plugin/plugin.json valsym-verify/hooks/hooks.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"; done
+      - name: Tests
+        run: node --test tests/plugin.test.mjs
