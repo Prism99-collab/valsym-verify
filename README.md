@@ -1,82 +1,42 @@
-# Valsym: a verification loop for Claude Code
+# valsym-verify
 
-`/valsym` checks a change before it ships. It builds and tests it, runs the app the way a user would, has a read-only reviewer go through the diff, fixes what holds up, and hands you a report you can read in one minute.
+[![test](https://github.com/Prism99-collab/valsym-verify/actions/workflows/test.yml/badge.svg)](https://github.com/Prism99-collab/valsym-verify/actions/workflows/test.yml)
 
-It is a Claude Code plugin: one command, one reviewer subagent, two small hooks and a few dependency-free Node scripts.
+A Claude Code plugin that checks a change before you ship it. Type `/valsym` and it builds and tests the change, opens it the way a user would (browser, MCP client or the app itself), has a separate read-only reviewer go through the diff, fixes what holds up, and gives you a report like this:
+
+![Example report](docs/example-report.png)
+
+That report comes from the demo repo in `evals/`, which has 10 planted problems. The [full page](docs/example-report.html) has a card for every finding with the code and the fix.
+
+## Does it find things?
+
+On the eval fixtures, with the reviewer on Sonnet:
+
+| Fixture | Result |
+| --- | --- |
+| Seeded change, 10 planted defects (4 of them blockers) | 10 of 10 found, every blocker found, plus 2 real problems nobody planted |
+| Clean change, a small function with tests | 0 findings |
+
+Each review cost about 20k tokens. The reviewer rated one planted blocker (an update downloaded over HTTP) as major, and called the duplicated helper dead code without naming the original. Rerun them yourself with [evals/README.md](valsym-verify/evals/README.md). These are two small fixtures, not a benchmark.
 
 ## Install
-
-In Claude Code:
 
 ```
 /plugin marketplace add Prism99-collab/valsym-verify
 /plugin install valsym-verify@valsym
 ```
 
-Start a new session, open a git repo and run `/valsym`.
+Start a new session in a git repo and run `/valsym`. Needs Node 18+ and git.
 
-Needs Node 18+ and git. Works on Windows, macOS and Linux.
+## Use
 
-## What a run does
+- `/valsym quick` while you work: static checks and a diff review, no app.
+- `/valsym` when a feature is done: adds build, tests and the live check.
+- `/valsym ship` before you push to main or release: adds the dependency audit and second opinions, and opens the ship gate for that exact code.
 
-1. **Scope.** Only what changed since the last verified run (or the branch point), never the whole repo.
-2. **Detect.** Works out what the project is (website, MCP server, Windows desktop app, library or CLI) and its build, test, lint and type-check commands. Saved to `.valsym/config.json`, which you can edit.
-3. **Deterministic checks.** Lint, type check, secrets scan, build and tests. Only failures reach the model, trimmed to 40 lines.
-4. **Live check.** Runs the thing: opens changed pages in a browser, calls changed MCP tools, or launches the desktop app, using whatever tools your session has (Playwright, browser or computer-use tools, MCP Inspector).
-5. **Review.** A read-only subagent (Read, Grep, Glob only) reviews the diff for bugs, security holes, dead code, AI slop and bad design. Every finding must quote its line.
-6. **Confirm and fix.** The main session re-reads every serious finding, drops the ones that don't hold up (listed as rejected, with the reason), fixes the rest and rechecks. At most 3 rounds.
-7. **Report.** A page with a summary diagram on top and one card per finding: what is wrong in plain words, why it matters, the real code, and the fix with before and after.
+The ship gate is a hook that blocks `git push` to your default branch and `gh release create` until a ship run has passed. It never blocks feature branches, and it lets the command through if anything goes wrong. Turn it off with `"shipGate": false` in `.valsym/config.json`.
 
-## Commands
-
-| Command | What it does |
-| --- | --- |
-| `/valsym quick` | Diff review, secrets, lint and type check. No live app. Reviewer on a lighter model. |
-| `/valsym` | Full: plus build, tests and the live check for the project type. |
-| `/valsym ship` | Plus dependency audit, release checks, second-opinion reviews and the code map. A pass opens the ship gate for that exact code. |
-| `/valsym map` | Only refresh the code map (`.valsym/map.md` and `.valsym/architecture.md`). |
-| `/valsym skip "reason"` | Opens the ship gate without checks; logged in `.valsym/history.jsonl`. |
-
-Add `--base <ref>` to choose what to compare against.
-
-## Verdicts
-
-| Verdict | Meaning |
-| --- | --- |
-| READY | No blocker, no major, every check that applies ran. |
-| READY WITH WARNINGS | No blocker; majors left after the last round. |
-| PARTIAL | No blocker, but a check that applies could not run. Checks the project simply doesn't have (no test script) are `n/a` and never make a run PARTIAL. |
-| NOT READY | A blocker is left. |
-
-Score = 10 − 3 per blocker − 1 per major − 0.5 per minor still open, at most 9 when PARTIAL. The verdict decides; the score summarises.
-
-## Rules it follows
-
-- Evidence or it doesn't count: every finding cites `path:line` and quotes it.
-- Never weaken a check (delete a test, loosen lint, add a suppression) to make it pass. It stops and asks instead.
-- Fix only what a finding names. No drive-by refactors.
-- Never print a secret: first 4 characters only.
-- Stop every process it started before the report.
-- Not run is not passed.
-- Ask before installing anything or touching files outside the repo.
-
-## The ship gate
-
-A `PreToolUse` hook on Bash and PowerShell blocks `git push` to the default branch and `gh release create` until a `/valsym ship` run has passed for that exact code. Feature branches are never blocked, quick and full runs never block anything, and the hook lets the command through if anything goes wrong, so it can't lock you out. It only gates commands Claude runs, not your own terminal. Turn it off with `"shipGate": false` in `.valsym/config.json`.
-
-An optional `Stop` hook can ask for a quick run when a session ends with unverified changes. It is off until you set `"autoOnStop": true`.
-
-## Files it writes in your repo
-
-`.valsym/config.json` (commit it), `map.md` and `architecture.md` (commit them if you like). Reports, evidence, stamps and caches are kept out of git by `.valsym/.gitignore`.
-
-## Cost
-
-The model only judges what tools can't, on the diff only. A full run on a small change costs roughly one normal coding turn plus the reviewer; ship mode costs more on purpose. Screenshots are limited to changed screens, at one size in full mode.
-
-## Testing the plugin itself
-
-See [valsym-verify/evals/README.md](valsym-verify/evals/README.md): trigger, catch (seeded defects), noise (clean repo) and gate tests.
+[How it works](docs/how-it-works.md) covers the steps, verdicts, rules, config and cost.
 
 ## License
 
