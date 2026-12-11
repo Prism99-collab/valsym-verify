@@ -1,6 +1,6 @@
 {
   "name": "valsym-verify",
-  "version": "2.4.0",
+  "version": "1.0.0",
   "description": "/valsym checks a change before it ships: build, tests, live check, a read-only review of the diff, a capped fix loop and a detailed report.",
   "author": { "name": "Prism99-collab" },
   "homepage": "https://github.com/Prism99-collab/valsym-verify",
