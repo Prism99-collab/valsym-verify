@@ -20,9 +20,9 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Syntax check every script
         shell: bash
-        run: for f in $(find valsym-verify -name '*.mjs'); do node --check "$f"; done
+        run: for f in $(find GBD-verify -name '*.mjs'); do node --check "$f"; done
       - name: Manifests parse
         shell: bash
-        run: for f in .claude-plugin/marketplace.json valsym-verify/.claude-plugin/plugin.json valsym-verify/hooks/hooks.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"; done
+        run: for f in .claude-plugin/marketplace.json GBD-verify/.claude-plugin/plugin.json GBD-verify/hooks/hooks.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"; done
       - name: Tests
         run: node --test tests/plugin.test.mjs

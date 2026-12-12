@@ -1,12 +1,12 @@
 {
-  "name": "valsym",
-  "description": "Valsym: a verification loop for Claude Code changes.",
+  "name": "gbd",
+  "description": "GBD: a verification loop for Claude Code changes.",
   "owner": { "name": "Prism99-collab" },
   "plugins": [
     {
-      "name": "valsym-verify",
-      "source": "./valsym-verify",
-      "description": "/valsym checks a change before it ships: build, tests, live check, a read-only review of the diff, a capped fix loop and a detailed report."
+      "name": "GBD-verify",
+      "source": "./GBD-verify",
+      "description": "/GBD_loop checks a change before it ships, fixes what holds up, reports it with the code for every finding, and gates pushes to main."
     }
   ]
 }

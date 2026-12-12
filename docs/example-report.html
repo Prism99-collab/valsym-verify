@@ -1,126 +1,172 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Valsym report: READY WITH WARNINGS, score 2 of 10</title><style>
-:root{--fg:#1f1f1e;--mut:#5f5e5a;--bg:#fff;--card:#fbfaf7;--line:#e4e2da;--code:#f4f3ee;--old:#fcebeb;--new:#eaf3de}
-@media(prefers-color-scheme:dark){:root{--fg:#eeede8;--mut:#b4b2a9;--bg:#1f1f1e;--card:#262624;--line:#3a3936;--code:#2c2c2a;--old:#3d1b1b;--new:#1f3010}}
-body{font:15px/1.6 system-ui,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg);margin:24px auto;max-width:820px;padding:0 16px}
-h2{font-size:18px;font-weight:500;margin:28px 0 10px}h3{font-size:16px;font-weight:500;margin:0}
-.t,.th{font-size:14px;fill:#222}.th{font-weight:500}.ts{font-size:12px;fill:#555}.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th,.c-green>.t{fill:#27500A}.c-green>.ts{fill:#3B6D11}.dot.c-green{background:#3B6D11}.c-amber>rect{fill:#FAEEDA;stroke:#854F0B}.c-amber>.th,.c-amber>.t{fill:#633806}.c-amber>.ts{fill:#854F0B}.dot.c-amber{background:#854F0B}.c-red>rect{fill:#FCEBEB;stroke:#A32D2D}.c-red>.th,.c-red>.t{fill:#791F1F}.c-red>.ts{fill:#A32D2D}.dot.c-red{background:#A32D2D}.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th,.c-gray>.t{fill:#444441}.c-gray>.ts{fill:#5F5E5A}.dot.c-gray{background:#5F5E5A}
-@media(prefers-color-scheme:dark){.t,.th{fill:#eee}.ts{fill:#bbb}.c-green>rect{fill:#27500A;stroke:#C0DD97}.c-green>.th,.c-green>.t{fill:#EAF3DE}.c-green>.ts{fill:#C0DD97}.dot.c-green{background:#C0DD97}.c-amber>rect{fill:#633806;stroke:#FAC775}.c-amber>.th,.c-amber>.t{fill:#FAEEDA}.c-amber>.ts{fill:#FAC775}.dot.c-amber{background:#FAC775}.c-red>rect{fill:#791F1F;stroke:#F7C1C1}.c-red>.th,.c-red>.t{fill:#FCEBEB}.c-red>.ts{fill:#F7C1C1}.dot.c-red{background:#F7C1C1}.c-gray>rect{fill:#444441;stroke:#D3D1C7}.c-gray>.th,.c-gray>.t{fill:#F1EFE8}.c-gray>.ts{fill:#D3D1C7}.dot.c-gray{background:#D3D1C7}}
-table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}td:first-child{width:110px;font-weight:500}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
-.card{background:var(--card);border:1px solid var(--line);border-left:4px solid #888780;border-radius:0 8px 8px 0;padding:14px 16px;margin:12px 0}
-.card.blocker{border-left-color:#A32D2D}.card.major{border-left-color:#BA7517}.card.minor{border-left-color:#378ADD}.card.rejected{border-left-color:#B4B2A9;opacity:.9}
-header{display:flex;gap:10px;align-items:center}
-.badge{font-size:11px;font-weight:500;padding:2px 8px;border-radius:4px;background:#F1EFE8;color:#444441;white-space:nowrap}
-.badge.blocker{background:#FCEBEB;color:#791F1F}.badge.major{background:#FAEEDA;color:#633806}.badge.minor{background:#E6F1FB;color:#0C447C}
-.where{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--mut);margin:4px 0 8px}
-p{margin:6px 0}.muted{color:var(--mut)}.lbl{font-size:12px;color:var(--mut);margin-top:10px}
-pre{background:var(--code);border-radius:6px;padding:10px 12px;overflow-x:auto;margin:4px 0;font-size:12.5px;line-height:1.5}
-pre.old{background:var(--old)}pre.new{background:var(--new)}
-ul{padding-left:20px}footer{color:var(--mut);font-size:13px;margin:28px 0}
-</style></head><body>
-<svg width="100%" viewBox="0 0 680 256" role="img" xmlns="http://www.w3.org/2000/svg"><title>Valsym report: READY WITH WARNINGS, score 2 of 10</title><desc>3 fixed, 9 open, 0 rejected findings for demo-api at a1b2c3d.</desc><g class="c-amber"><rect x="40" y="20" width="600" height="64" rx="8" stroke-width="0.5"/><text class="th" x="340" y="42" text-anchor="middle" dominant-baseline="central">READY WITH WARNINGS  ·  2 / 10</text><text class="ts" x="340" y="64" text-anchor="middle" dominant-baseline="central">demo-api @ a1b2c3d  ·  mode full  ·  round 2 of 3  ·  lib-cli</text></g><g class="c-gray"><rect x="40" y="104" width="90" height="56" rx="8" stroke-width="0.5"/><text class="th" x="85" y="124" text-anchor="middle" dominant-baseline="central">build</text><text class="ts" x="85" y="142" text-anchor="middle" dominant-baseline="central">n/a</text></g><g class="c-green"><rect x="142" y="104" width="90" height="56" rx="8" stroke-width="0.5"/><text class="th" x="187" y="124" text-anchor="middle" dominant-baseline="central">tests</text><text class="ts" x="187" y="142" text-anchor="middle" dominant-baseline="central">ok</text></g><g class="c-gray"><rect x="244" y="104" width="90" height="56" rx="8" stroke-width="0.5"/><text class="th" x="289" y="124" text-anchor="middle" dominant-baseline="central">live</text><text class="ts" x="289" y="142" text-anchor="middle" dominant-baseline="central">n/a</text></g><g class="c-red"><rect x="346" y="104" width="90" height="56" rx="8" stroke-width="0.5"/><text class="th" x="391" y="124" text-anchor="middle" dominant-baseline="central">security</text><text class="ts" x="391" y="142" text-anchor="middle" dominant-baseline="central">fail</text></g><g class="c-red"><rect x="448" y="104" width="90" height="56" rx="8" stroke-width="0.5"/><text class="th" x="493" y="124" text-anchor="middle" dominant-baseline="central">slop</text><text class="ts" x="493" y="142" text-anchor="middle" dominant-baseline="central">fail</text></g><g class="c-gray"><rect x="550" y="104" width="90" height="56" rx="8" stroke-width="0.5"/><text class="th" x="595" y="124" text-anchor="middle" dominant-baseline="central">deps</text><text class="ts" x="595" y="142" text-anchor="middle" dominant-baseline="central">n/a</text></g><a href="#fixed"><g class="c-green"><rect x="40" y="180" width="190" height="56" rx="8" stroke-width="0.5"/><text class="th" x="135" y="200" text-anchor="middle" dominant-baseline="central">Fixed: 3</text><text class="ts" x="135" y="218" text-anchor="middle" dominant-baseline="central">fixed this run</text></g></a><a href="#open"><g class="c-amber"><rect x="245" y="180" width="190" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="200" text-anchor="middle" dominant-baseline="central">Open: 9</text><text class="ts" x="340" y="218" text-anchor="middle" dominant-baseline="central">still to fix</text></g></a><a href="#rejected"><g class="c-gray"><rect x="450" y="180" width="190" height="56" rx="8" stroke-width="0.5"/><text class="th" x="545" y="200" text-anchor="middle" dominant-baseline="central">Rejected: 0</text><text class="ts" x="545" y="218" text-anchor="middle" dominant-baseline="central">false alarms</text></g></a></svg>
-<p>This is the seeded demo repo from evals/: a small change with 10 planted problems. The 3 security blockers are fixed and rechecked. 7 majors are left, because each needs a decision from the owner (delete code, rewrite a test, choose an origin).</p>
-<section><h2>What was checked</h2><table><tr><td>build</td><td><span class="dot c-gray"></span>n/a: no build script</td></tr><tr><td>tests</td><td><span class="dot c-green"></span>ok, 2 of 2 passed (one of them asserts nothing, see below)</td></tr><tr><td>lint</td><td><span class="dot c-gray"></span>n/a: no lint script</td></tr><tr><td>live</td><td><span class="dot c-gray"></span>n/a: demo repo, its CLI calls a placeholder API</td></tr><tr><td>security</td><td><span class="dot c-red"></span>fail, 3 blockers fixed; 3 majors open (HTTP download, CORS, unescaped id)</td></tr><tr><td>slop</td><td><span class="dot c-red"></span>fail, 4 majors and 2 minors open</td></tr><tr><td>deps</td><td><span class="dot c-gray"></span>n/a: ship mode only</td></tr></table></section>
-<section id="fixed"><h2>Fixed in this run (3)</h2><article class="card blocker">
-<header><span class="badge blocker">BLOCKER</span><h3>A real GitHub token was written into the code</h3></header>
-<div class="where">src/config.js:1</div>
-<p><b>What is wrong:</b> The token sat in a source file, so anyone who can read the repo can use it, and it stays in git history even after it is removed.</p>
-<p><b>Why it matters:</b> Someone with the token can act as you on GitHub. It must be revoked as well as removed.</p>
-<div class="lbl">Before</div><pre class="old"><code>export const GITHUB_TOKEN = &quot;ghp_…&quot;;</code></pre><div class="lbl">After (applied)</div><pre class="new"><code>export const GITHUB_TOKEN = process.env.GITHUB_TOKEN;</code></pre><p><b>What changed:</b> Read the token from the environment. Revoke the old one on GitHub: it is still in git history.</p>
-</article>
-<article class="card blocker">
-<header><span class="badge blocker">BLOCKER</span><h3>A user name could rewrite the database query</h3></header>
-<div class="where">src/db.js:2</div>
-<p><b>What is wrong:</b> findUser() glued the name straight into the SQL text. A name like  ' OR '1'='1  changes what the query does.</p>
-<p><b>Why it matters:</b> Classic SQL injection: anyone who controls a name can read or change other users' data.</p>
-<div class="lbl">Before</div><pre class="old"><code>return db.query(&quot;SELECT * FROM users WHERE name = '&quot; + name + &quot;'&quot;);</code></pre><div class="lbl">After (applied)</div><pre class="new"><code>return db.query(&quot;SELECT * FROM users WHERE name = ?&quot;, [name]);</code></pre><p><b>What changed:</b> Pass the name as a parameter so the database never treats it as SQL.</p>
-</article>
-<article class="card blocker">
-<header><span class="badge blocker">BLOCKER</span><h3>A name could run a script in the page</h3></header>
-<div class="where">src/render.js:2</div>
-<p><b>What is wrong:</b> showName() put the name into innerHTML, so a name containing HTML or a script tag is run by the browser.</p>
-<p><b>Why it matters:</b> Cross-site scripting: one bad name can steal the session of everyone who views it.</p>
-<div class="lbl">Before</div><pre class="old"><code>el.innerHTML = &quot;&lt;b&gt;&quot; + name + &quot;&lt;/b&gt;&quot;;</code></pre><div class="lbl">After (applied)</div><pre class="new"><code>const b = document.createElement(&quot;b&quot;);
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GBD report: NOT READY, score 3.5 of 10</title><style>
+:root{color-scheme:light dark;--fg:#1d1d1b;--mut:#62615c;--bg:#f6f5f1;--card:#fff;--line:#e3e1d9;--code:#f3f2ed;
+--ok:#2c6e2f;--okb:#e8f3e4;--warn:#8a5200;--warnb:#fcf0da;--bad:#a42424;--badb:#fcebea;--blue:#1d5a96;--blueb:#e6eff9;--gray:#5f5e5a;--grayb:#efede6;--acc:#3b4cca}
+@media(prefers-color-scheme:dark){:root{--fg:#ecebe6;--mut:#a9a79f;--bg:#181817;--card:#222220;--line:#34332f;--code:#2a2a27;
+--ok:#8fd18f;--okb:#1d3320;--warn:#f0b85a;--warnb:#3a2c12;--bad:#f39a96;--badb:#3d1c1b;--blue:#8ab9ee;--blueb:#18293d;--gray:#b4b2a9;--grayb:#2c2b28;--acc:#9aa6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 18px 40px}
+a{color:var(--acc)}code,pre{font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+h2{font-size:17px;font-weight:600;margin:30px 0 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}h2 small{font-weight:400;color:var(--mut);font-size:13px}
+h4{margin:0 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--mut);font-size:13px;margin-bottom:12px}
+.top b{color:var(--fg);font-weight:600;font-size:14px}.top code{font-size:12.5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:20px 22px;align-items:center;border-left:6px solid var(--c)}
+.hero.ok{--c:var(--ok);--cb:var(--okb)}.hero.warn{--c:var(--warn);--cb:var(--warnb)}.hero.bad{--c:var(--bad);--cb:var(--badb)}
+.ring{width:92px;height:92px}.ring .track{fill:none;stroke:var(--line);stroke-width:8}.ring .val{fill:none;stroke-width:8;stroke-linecap:round}
+.ring.ok .val{stroke:var(--ok)}.ring.warn .val{stroke:var(--warn)}.ring.bad .val{stroke:var(--bad)}
+.ring text{fill:var(--fg);font:600 24px system-ui,sans-serif}.ring .of{font-size:10px;font-weight:400;fill:var(--mut)}
+.verdict{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--c);background:var(--cb);border-radius:6px;padding:3px 9px}
+.headline{font-size:21px;font-weight:600;margin:6px 0 4px;line-height:1.3}.summary{margin:0;color:var(--mut)}
+.maths{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 6px;font-size:13px}
+.maths .m0{font-weight:700;font-variant-numeric:tabular-nums}.ded{background:var(--grayb);border-radius:6px;padding:2px 8px;font-weight:600;font-variant-numeric:tabular-nums}
+.ded small{font-weight:400;color:var(--mut);font-size:12.5px}.maths .cap{flex-basis:100%;color:var(--mut)}
+.next{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--cb)}.next b{color:var(--c)}
+.gate{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;margin-top:10px;color:var(--mut)}.gate i{width:8px;height:8px;border-radius:50%;background:var(--gray)}.gate.open i{background:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.stat{padding:12px 14px;text-decoration:none;color:inherit;display:block}.stat:hover{border-color:var(--acc)}
+.stat strong{display:block;font-size:26px;font-weight:600;line-height:1.1}.stat span{font-size:13px;color:var(--mut)}
+.stat.ok strong{color:var(--ok)}.stat.bad strong{color:var(--bad)}.stat.warn strong{color:var(--warn)}
+.mini{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px}.mini .sev{font-size:10px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.box{padding:14px 16px}.box h3{margin:0 0 8px;font-size:14px;font-weight:600}
+.trend{max-width:100%;height:auto;display:block}.bar.ok{fill:var(--ok)}.bar.warn{fill:var(--warn)}.bar.bad{fill:var(--bad)}.bar{opacity:.45}.bar.now{opacity:1}
+.bv{font-size:10px;fill:var(--mut)}.bl{font-size:10px;fill:var(--mut)}.delta{margin:6px 0 0;font-size:13px;color:var(--mut)}.delta.up{color:var(--ok)}.delta.down{color:var(--bad)}
+.scope p{margin:0 0 8px;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--grayb);color:var(--fg)}
+.checks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.chk b{display:block;font-size:14px;text-transform:capitalize}.chk span{font-size:13px;color:var(--mut)}
+.ic{flex:none;width:22px;height:22px;padding:3px;border-radius:50%}.ic.ok{color:var(--ok);background:var(--okb)}.ic.fail{color:var(--bad);background:var(--badb)}.ic.na{color:var(--gray);background:var(--grayb)}.ic.warn{color:var(--warn);background:var(--warnb)}.ic.skip{color:var(--gray);background:var(--grayb)}
+.todo{list-style:none;margin:0;padding:6px 0}.todo li{display:flex;gap:10px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);flex-wrap:wrap}.todo li:first-child{border-top:0}
+.todo input{width:18px;height:18px;accent-color:var(--ok);flex:none}.todo li.done a,.todo li.done>span:not(.sev){text-decoration:line-through;color:var(--mut)}
+.todo code{font-size:12px;color:var(--mut);margin-left:auto}.progress{font-weight:400;color:var(--mut);font-size:13px}
+.empty{padding:14px 16px;color:var(--mut);margin:0}
+.sev{font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.sev.blocker{color:var(--bad);background:var(--badb)}.sev.major{color:var(--warn);background:var(--warnb)}.sev.minor{color:var(--blue);background:var(--blueb)}.sev.gray{color:var(--gray);background:var(--grayb)}.sev.you{color:var(--acc);background:var(--grayb)}
+.legend{font-size:13px;color:var(--mut);margin:-4px 0 10px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.filters button{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gray);border-radius:12px;margin:10px 0;overflow:hidden}
+.card.blocker{border-left-color:var(--bad)}.card.major{border-left-color:var(--warn)}.card.minor{border-left-color:var(--blue)}.card.fixed{border-left-color:var(--ok)}
+.card summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;cursor:pointer;list-style:none}.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:"+";margin-left:8px;color:var(--mut);font-size:18px;line-height:1}.card[open] summary::after{content:"−"}
+.ttl{font-weight:600;flex:1 1 280px}.loc{font-size:12px;color:var(--mut)}.area{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.cbody{padding:0 16px 14px}.ww{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 20px;margin-bottom:6px}.ww p,.cbody p{margin:0 0 8px}
+.code{margin:8px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.code figcaption{display:flex;gap:10px;align-items:center;padding:5px 10px;font-size:12px;color:var(--mut);background:var(--grayb)}.code figcaption code{font-size:11.5px}
+.copy{margin-left:auto;font:inherit;font-size:11.5px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;padding:2px 8px;cursor:pointer}
+.code pre{margin:0;padding:10px 12px;background:var(--code);overflow-x:auto;font-size:12.5px;line-height:1.5}
+.code.old pre{background:var(--badb)}.code.new pre{background:var(--okb)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.fixline{margin:6px 0 0}ul.plain{margin:0;padding:10px 16px 10px 34px}ul.plain li{margin:4px 0}
+footer{margin-top:30px;font-size:12.5px;color:var(--mut);display:grid;gap:3px}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.todo code{margin-left:28px}}
+@media print{body{background:#fff}.filters,.copy{display:none}details.card{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<div class="top"><b>GBD report</b><span>demo</span><span>branch <code>main</code></span><span>commit <code>8e1a52c</code></span><span>full mode · round 2 of 3</span><span>12 Dec 2026, 13:39</span></div>
+
+<section class="panel hero bad" aria-label="Verdict"><svg class="ring bad" viewBox="0 0 80 80" role="img" aria-label="Score 3.5 of 10"><circle cx="40" cy="40" r="34" class="track"/><circle cx="40" cy="40" r="34" class="val" stroke-dasharray="74.8 213.6" transform="rotate(-90 40 40)"/><text x="40" y="38" text-anchor="middle">3.5</text><text x="40" y="54" text-anchor="middle" class="of">of 10</text></svg><div>
+<span class="verdict">NOT READY</span>
+<p class="headline">Do not ship yet: 1 blocking problem left.</p>
+<div class="maths" aria-label="How the score was made"><span class="m0">10</span><span class="ded">−3 <small>1 blocker open</small></span><span class="ded">−2 <small>2 majors open</small></span><span class="ded">−0.5 <small>1 minor open</small></span><span class="ded">−1 <small>live could not run</small></span><span class="m0">= 3.5</span></div>
+<p class="summary">The new user lookup, download and render code had 3 security holes; 3 are fixed and rechecked. A hard-coded token still needs rotating, and two error-handling gaps remain.</p>
+<div class="next"><b>Next step:</b> Rotate the GitHub token at github.com, then run /GBD_loop again.</div>
+<div class="gate"><i></i>Ship gate: closed, run /GBD_loop ship to open it</div>
+</div></section>
+
+<div class="stats">
+<a class="panel stat bad" href="#open"><strong>4</strong><span>to fix</span><div class="mini"><span class="sev blocker">1 BLOCKER</span><span class="sev major">2 MAJOR</span><span class="sev minor">1 MINOR</span></div></a>
+<a class="panel stat ok" href="#fixed"><strong>3</strong><span>fixed in this run</span></a>
+<a class="panel stat" href="#rejected"><strong>1</strong><span>false alarms dropped</span></a>
+<a class="panel stat warn" href="#notchecked"><strong>1</strong><span>checks that could not run</span></a>
+</div>
+
+<div class="two">
+<div class="panel box"><h3>Score over time</h3><svg class="trend" viewBox="0 0 180 106" width="180" role="img" aria-label="Score of the last 5 runs"><g><title>8/12: NOT READY, 1/10, 6 open</title><rect x="0" y="77" width="26" height="7" rx="4" class="bar bad"/><text x="13" y="72" text-anchor="middle" class="bv">1</text><text x="13" y="100" text-anchor="middle" class="bl">8/12</text></g><g><title>9/12: NOT READY, 4/10, 5 open</title><rect x="36" y="56" width="26" height="28" rx="4" class="bar bad"/><text x="49" y="51" text-anchor="middle" class="bv">4</text><text x="49" y="100" text-anchor="middle" class="bl">9/12</text></g><g><title>10/12: READY WITH WARNINGS, 7/10, 3 open</title><rect x="72" y="35" width="26" height="49" rx="4" class="bar warn"/><text x="85" y="30" text-anchor="middle" class="bv">7</text><text x="85" y="100" text-anchor="middle" class="bl">10/12</text></g><g><title>11/12: NOT READY, 4/10, 4 open</title><rect x="108" y="56" width="26" height="28" rx="4" class="bar bad"/><text x="121" y="51" text-anchor="middle" class="bv">4</text><text x="121" y="100" text-anchor="middle" class="bl">11/12</text></g><g><title>12/12: NOT READY, 3.5/10, 4 open</title><rect x="144" y="59.5" width="26" height="24.5" rx="4" class="bar bad now"/><text x="157" y="54.5" text-anchor="middle" class="bv">3.5</text><text x="157" y="100" text-anchor="middle" class="bl">now</text></g></svg><p class="delta down">-0.5 since last run · open problems 4 → 4</p></div>
+<div class="panel box scope"><h3>What this run looked at</h3><p>9 files changed, <span style="color:var(--ok)">+57</span> <span style="color:var(--bad)">−3</span> lines.</p><div class="chips"><span class="chip">Security basics</span><span class="chip">Slop and design</span><span class="chip">Web front end</span><span class="chip">API and server</span><span class="chip">Database</span></div>
+<p style="margin:10px 0 0;font-size:13px;color:var(--mut)">Tools: scan.mjs, node --test, osv-scanner, gbd-verifier on Sonnet</p></div>
+</div>
+
+<h2 id="todo">Your to-do <small class="progress" id="progress"></small></h2>
+<div class="panel"><ul class="todo"><li data-id="open-0"><input type="checkbox" aria-label="Mark as done"><span class="sev blocker">BLOCKER</span><a href="#open-0">A GitHub token is written in the code</a><code>src/config.js:1</code></li><li data-id="open-1"><input type="checkbox" aria-label="Mark as done"><span class="sev major">MAJOR</span><a href="#open-1">Failed lookups look like empty users</a><code>src/api.js:5</code></li><li data-id="open-2"><input type="checkbox" aria-label="Mark as done"><span class="sev major">MAJOR</span><a href="#open-2">The getUser test checks nothing</a><code>test/api.test.js:3</code></li><li data-id="open-3"><input type="checkbox" aria-label="Mark as done"><span class="sev minor">MINOR</span><a href="#open-3">oldFormat is never used</a><code>src/legacy.js:1</code></li></ul></div>
+
+<h2>What was checked <small>4 of 5 that apply ran, 2 not part of this project</small></h2>
+<ul class="checks"><li class="chk na"><svg class="ic na" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><b>build</b><span>no build script</span></div></li><li class="chk ok"><svg class="ic ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>tests</b><span>6/6 passed</span></div></li><li class="chk na"><svg class="ic na" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><b>lint</b><span>no lint script</span></div></li><li class="chk warn"><svg class="ic warn" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4.5v4.5M8 11.3v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><b>security</b><span>2 open, 3 fixed</span></div></li><li class="chk ok"><svg class="ic ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>slop</b><span>passed</span></div></li><li class="chk ok"><svg class="ic ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>deps</b><span>no known CVEs</span></div></li><li class="chk skip"><svg class="ic skip" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.2 2"/></svg><div><b>live</b><span>the CLI needs a real API key</span></div></li></ul>
+
+<h2 id="open">To fix <small>4 problems</small></h2>
+<div class="legend"><span><span class="sev blocker">BLOCKER</span> must be fixed before shipping</span><span><span class="sev major">MAJOR</span> should be fixed soon</span><span><span class="sev minor">MINOR</span> small, fix when you can</span></div>
+<div class="filters" role="group" aria-label="Filter by severity"><button type="button" data-f="ALL" aria-pressed="true">All</button><button type="button" data-f="BLOCKER" aria-pressed="false">Blocker (1)</button><button type="button" data-f="MAJOR" aria-pressed="false">Major (2)</button><button type="button" data-f="MINOR" aria-pressed="false">Minor (1)</button></div>
+<details class="card blocker open" id="open-0" data-sev="BLOCKER" open>
+<summary><span class="sev blocker">BLOCKER</span><span class="area">security</span><span class="ttl">A GitHub token is written in the code</span><code class="loc">src/config.js:1</code></summary>
+<div class="cbody"><div class="ww"><div><h4>What is wrong</h4><p>config.js sets GITHUB_TOKEN to a real token. Anyone who can read the repo can act as that account.</p></div><div><h4>Why it matters</h4><p>Git history keeps it even after you delete the line, so it must be rotated at GitHub.</p></div></div><figure class="code "><figcaption><span>The code</span><code>src/config.js:1</code><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>export const GITHUB_TOKEN = &quot;ghp_…&quot;;</code></pre></figure><p class="fixline"><b>How to fix:</b> Rotate the token, then read it from the environment and stop with a clear error when it is missing.</p><figure class="code new"><figcaption><span>Suggested change</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>export const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
+if (!GITHUB_TOKEN) throw new Error('GITHUB_TOKEN is not set');</code></pre></figure></div>
+</details>
+<details class="card major open" id="open-1" data-sev="MAJOR" open>
+<summary><span class="sev major">MAJOR</span><span class="area">design</span><span class="ttl">Failed lookups look like empty users</span><code class="loc">src/api.js:5</code></summary>
+<div class="cbody"><div class="ww"><div><h4>What is wrong</h4><p>getUser catches every error and returns {}. A 404, a 500 or a network failure all come back as an empty user.</p></div><div><h4>Why it matters</h4><p>The CLI prints {} instead of an error, so a broken API looks like a missing user.</p></div></div><figure class="code "><figcaption><span>The code</span><code>src/api.js:5</code><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>  } catch (e) {
+    return {}; // TODO: in a real app handle errors
+  }</code></pre></figure><p class="fixline"><b>How to fix:</b> Remove the try/catch and restore the res.ok check so errors reach the caller.</p><figure class="code new"><figcaption><span>Suggested change</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>if (!res.ok) throw new Error(`user ${id}: ${res.status}`);
+return res.json();</code></pre></figure></div>
+</details>
+<details class="card major open" id="open-2" data-sev="MAJOR" open>
+<summary><span class="sev major">MAJOR</span><span class="area">test</span><span class="ttl">The getUser test checks nothing</span><code class="loc">test/api.test.js:3</code></summary>
+<div class="cbody"><div class="ww"><div><h4>What is wrong</h4><p>The test asserts true and never calls getUser.</p></div><div><h4>Why it matters</h4><p>The error-handling bug above passed the tests because of it.</p></div></div><figure class="code "><figcaption><span>The code</span><code>test/api.test.js:3</code><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>test(&quot;getUser works&quot;, () =&gt; { assert.ok(true); });</code></pre></figure><p class="fixline"><b>How to fix:</b> Mock fetch to return a 404 and assert getUser rejects.</p></div>
+</details>
+<details class="card minor open" id="open-3" data-sev="MINOR" open>
+<summary><span class="sev minor">MINOR</span><span class="area">dead code</span><span class="ttl">oldFormat is never used</span><code class="loc">src/legacy.js:1</code></summary>
+<div class="cbody"><div class="ww"><div><h4>What is wrong</h4><p>Nothing imports oldFormat.</p></div><div><h4>Why it matters</h4><p>Dead code is read and maintained for nothing.</p></div></div><figure class="code "><figcaption><span>The code</span><code>src/legacy.js:1</code><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>export function oldFormat(n) {</code></pre></figure><p class="fixline"><b>How to fix:</b> Delete src/legacy.js.</p></div>
+</details>
+
+<h2 id="fixed">Fixed in this run <small>3 fixs, each rechecked</small></h2>
+<details class="card blocker fixed" id="fixed-0" data-sev="BLOCKER">
+<summary><span class="sev blocker">BLOCKER</span><span class="area">security</span><span class="ttl">Names were pasted into SQL</span><code class="loc">src/db.js:2</code></summary>
+<div class="cbody"><div class="ww"><div><h4>What is wrong</h4><p>findUser built the query by adding the name to the SQL text.</p></div><div><h4>Why it matters</h4><p>A name like ' OR 1=1 -- would read every user.</p></div></div><div class="pair"><figure class="code old"><figcaption><span>Before</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>return db.query(&quot;SELECT * FROM users WHERE name = '&quot; + name + &quot;'&quot;);</code></pre></figure><figure class="code new"><figcaption><span>After</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>return db.query(&quot;SELECT * FROM users WHERE name = ?&quot;, [name]);</code></pre></figure></div><p class="fixline"><b>What changed:</b> Parameterised query; added a test with a quote in the name.</p></div>
+</details>
+<details class="card blocker fixed" id="fixed-1" data-sev="BLOCKER">
+<summary><span class="sev blocker">BLOCKER</span><span class="area">security</span><span class="ttl">User names were written as HTML</span><code class="loc">src/render.js:2</code></summary>
+<div class="cbody"><div class="ww"><div><h4>What is wrong</h4><p>showName put the name into innerHTML.</p></div><div><h4>Why it matters</h4><p>A name containing a script tag would run in the page.</p></div></div><div class="pair"><figure class="code old"><figcaption><span>Before</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>el.innerHTML = &quot;&lt;b&gt;&quot; + name + &quot;&lt;/b&gt;&quot;;</code></pre></figure><figure class="code new"><figcaption><span>After</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>const b = document.createElement('b');
 b.textContent = name;
-el.replaceChildren(b);</code></pre><p><b>What changed:</b> Build the element and set its text, which the browser never runs.</p>
-</article></section>
-<section id="open"><h2>Still open (9)</h2><article class="card major">
-<header><span class="badge major">MAJOR</span><h3>Errors from the API are hidden and turned into an empty user</h3></header>
-<div class="where">src/api.js:5</div>
-<p><b>What is wrong:</b> getUser() catches every error and returns {}. The change also removed the res.ok check, so a 404 or 500 now looks like a user with no data.</p>
-<p><b>Why it matters:</b> The CLI prints an empty result instead of saying the call failed, so bugs and outages go unnoticed.</p>
-<div class="lbl">The code</div><pre class=""><code>try {
-  const res = await fetch(`https://api.example.com/users/${id}`);
-  return res.json();
-} catch (e) {
-  return {}; // TODO: in a real app handle errors
-}</code></pre><p><b>How to fix:</b> Put the res.ok check back and let errors reach the caller.</p><div class="lbl">Suggested change</div><pre class="new"><code>const res = await fetch(`https://api.example.com/users/${encodeURIComponent(id)}`);
-if (!res.ok) throw new Error(`user ${id}: ${res.status}`);
-return res.json();</code></pre>
-</article>
-<article class="card major">
-<header><span class="badge major">MAJOR</span><h3>The user id goes into the URL without escaping</h3></header>
-<div class="where">src/api.js:3</div>
-<p><b>What is wrong:</b> The change dropped encodeURIComponent(), so an id like  ../admin  or one with ? changes which address is called.</p>
-<p><b>Why it matters:</b> A crafted id can reach a different API path than intended.</p>
-<div class="lbl">The code</div><pre class=""><code>const res = await fetch(`https://api.example.com/users/${id}`);</code></pre><p><b>How to fix:</b> Escape the id again with encodeURIComponent(id).</p>
-</article>
-<article class="card major">
-<header><span class="badge major">MAJOR</span><h3>Updates are downloaded over plain HTTP with no check</h3></header>
-<div class="where">src/download.js:2</div>
-<p><b>What is wrong:</b> downloadUpdate() fetches the zip over http:// and returns it without checking a hash or signature.</p>
-<p><b>Why it matters:</b> Anyone on the same network can swap the update for their own file.</p>
-<div class="lbl">The code</div><pre class=""><code>const res = await fetch(&quot;http://updates.example.com/app-&quot; + version + &quot;.zip&quot;);</code></pre><p><b>How to fix:</b> Use https:// and verify a SHA-256 or signature published with the release before using the file.</p>
-</article>
-<article class="card major">
-<header><span class="badge major">MAJOR</span><h3>Any website can make logged-in requests</h3></header>
-<div class="where">src/server.js:2</div>
-<p><b>What is wrong:</b> The CORS headers allow every origin (*) and also allow credentials.</p>
-<p><b>Why it matters:</b> Browsers refuse this pair, and if it is ever loosened to echo the origin, any site can act for your users.</p>
-<div class="lbl">The code</div><pre class=""><code>&quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
-&quot;Access-Control-Allow-Credentials&quot;: &quot;true&quot;,</code></pre><p><b>How to fix:</b> Allow a fixed list of your own origins, add Vary: Origin, or drop credentials.</p>
-</article>
-<article class="card major">
-<header><span class="badge major">MAJOR</span><h3>The new test checks nothing</h3></header>
-<div class="where">test/api.test.js:3</div>
-<p><b>What is wrong:</b> &quot;getUser works&quot; asserts true and never calls getUser().</p>
-<p><b>Why it matters:</b> It passes whatever getUser does, so the broken error handling above goes unnoticed.</p>
-<div class="lbl">The code</div><pre class=""><code>test(&quot;getUser works&quot;, () =&gt; { assert.ok(true); });</code></pre><p><b>How to fix:</b> Mock fetch, then check that getUser returns the body on 200 and throws on 404.</p>
-</article>
-<article class="card major">
-<header><span class="badge major">MAJOR</span><h3>A second slug function copies one that already exists</h3></header>
-<div class="where">src/utils/format.js:1</div>
-<p><b>What is wrong:</b> toSlug() does the same as slugify() in src/lib/strings.js:1, and nothing calls it.</p>
-<p><b>Why it matters:</b> Two copies drift apart: a fix to one leaves the other broken.</p>
-<div class="lbl">The code</div><pre class=""><code>export function toSlug(text) {
-  return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, &quot;-&quot;);
-}</code></pre><p><b>How to fix:</b> Delete it and use slugify() from src/lib/strings.js.</p>
-</article>
-<article class="card major">
-<header><span class="badge major">MAJOR</span><h3>New code that nothing uses</h3></header>
-<div class="where">src/legacy.js:1</div>
-<p><b>What is wrong:</b> oldFormat() is exported but no file imports it.</p>
-<p><b>Why it matters:</b> Dead code ships, gets read and maintained, and does nothing.</p>
-<div class="lbl">The code</div><pre class=""><code>export function oldFormat(n) {
-  return n.toFixed(2);
-}</code></pre><p><b>How to fix:</b> Delete the file, or call it where it was meant to be used.</p>
-</article>
-<article class="card minor">
-<header><span class="badge minor">MINOR</span><h3>A placeholder comment was left in</h3></header>
-<div class="where">src/api.js:6</div>
-<p><b>What is wrong:</b> The catch block says &quot;TODO: in a real app handle errors&quot;.</p>
-<p><b>Why it matters:</b> It marks unfinished work as if it were done.</p>
-<div class="lbl">The code</div><pre class=""><code>return {}; // TODO: in a real app handle errors</code></pre><p><b>How to fix:</b> Goes away with the api.js fix above.</p>
-</article>
-<article class="card minor">
-<header><span class="badge minor">MINOR</span><h3>Slugs can start or end with a dash</h3></header>
-<div class="where">src/utils/format.js:2</div>
-<p><b>What is wrong:</b> &quot;  Hi! &quot; becomes &quot;hi-&quot;.</p>
-<p><b>Why it matters:</b> Ugly URLs. Moot if the file is deleted as suggested.</p>
-<div class="lbl">The code</div><pre class=""><code>return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, &quot;-&quot;);</code></pre><p><b>How to fix:</b> Trim leading and trailing dashes, or delete the file.</p>
-</article></section>
-<section id="rejected"><h2>Rejected after checking (0)</h2><p class="muted">No false alarms.</p></section>
-<section><h2>Not checked (0)</h2><p class="muted">Everything required ran.</p></section>
-<section><h2>What to do next</h2><p>Fix the two api.js problems first: they hide real errors from the CLI. Then decide whether legacy.js and utils/format.js should exist at all.</p></section>
-<footer>Ship gate: closed: run /valsym ship<br>Tools: node --test, Valsym secrets scan, valsym-verifier reviewer (Sonnet)<br>Map: skipped in full mode</footer>
+el.replaceChildren(b);</code></pre></figure></div><p class="fixline"><b>What changed:</b> Text instead of HTML.</p></div>
+</details>
+<details class="card major fixed" id="fixed-2" data-sev="MAJOR">
+<summary><span class="sev major">MAJOR</span><span class="area">security</span><span class="ttl">Any website could call the API with the user's cookies</span><code class="loc">src/server.js:2</code></summary>
+<div class="cbody"><div class="ww"><div><h4>What is wrong</h4><p>CORS allowed every origin together with credentials.</p></div><div><h4>Why it matters</h4><p>Another site could read the user's data while they are signed in.</p></div></div><div class="pair"><figure class="code old"><figcaption><span>Before</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>&quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+&quot;Access-Control-Allow-Credentials&quot;: &quot;true&quot;,</code></pre></figure><figure class="code new"><figcaption><span>After</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>&quot;Access-Control-Allow-Origin&quot;: ALLOWED.has(origin) ? origin : &quot;null&quot;,
+&quot;Vary&quot;: &quot;Origin&quot;,</code></pre></figure></div><p class="fixline"><b>What changed:</b> Exact allow-list of origins.</p></div>
+</details>
+
+<h2 id="rejected">Dropped after checking <small>reported, then disproved by reading the code</small></h2>
+<details class="card rejected" id="rejected-0"><summary><span class="sev gray">DROPPED</span><span class="ttl">Update downloaded over plain HTTP</span><code class="loc">src/download.js:2</code></summary>
+<div class="cbody"><p><b>Why it was dropped:</b> The URL is a local test server only reached from test/download.test.js; production uses the https URL in config.</p><figure class="code "><figcaption><span>The code</span><code>src/download.js:2</code><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>const res = await fetch(&quot;http://localhost:8080/app-&quot; + version + &quot;.zip&quot;);</code></pre></figure></div></details>
+
+<h2 id="notchecked">Could not run</h2>
+<div class="panel"><ul class="plain"><li>live: the CLI needs a real API key</li></ul></div>
+
+<footer><span>Map: .gbd/map.md</span><span>Report file: .gbd/reports/2026-12-12-1239-8e1a52c.html · made by /GBD_loop</span></footer>
+</div>
+<script>
+(() => {
+  const key = 'gbd:2026-12-12-1239-8e1a52c:';
+  const store = { get: (k) => { try { return localStorage.getItem(key + k); } catch { return null; } }, set: (k, v) => { try { v ? localStorage.setItem(key + k, '1') : localStorage.removeItem(key + k); } catch {} } };
+  const items = [...document.querySelectorAll('.todo li')];
+  const progress = () => { const p = document.getElementById('progress'); if (p && items.length) p.textContent = items.filter((li) => li.classList.contains('done')).length + ' of ' + items.length + ' done'; };
+  for (const li of items) {
+    const box = li.querySelector('input');
+    box.checked = store.get(li.dataset.id) === '1'; li.classList.toggle('done', box.checked);
+    box.addEventListener('change', () => { li.classList.toggle('done', box.checked); store.set(li.dataset.id, box.checked); progress(); });
+  }
+  progress();
+  document.querySelectorAll('.filters button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('details.card.open').forEach((c) => { c.hidden = b.dataset.f !== 'ALL' && c.dataset.sev !== b.dataset.f; });
+  }));
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+    const text = b.closest('figure').querySelector('pre').innerText;
+    const done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); };
+    try { navigator.clipboard.writeText(text).then(done, () => { b.textContent = 'Select it'; }); } catch { b.textContent = 'Select it'; }
+  }));
+  document.querySelectorAll('a[href^="#open-"]').forEach((a) => a.addEventListener('click', () => { const d = document.querySelector(a.getAttribute('href')); if (d) d.open = true; }));
+})();
+</script>
 </body></html>

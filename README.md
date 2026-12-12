@@ -1,42 +1,52 @@
-# valsym-verify
+# GBD-verify
 
-[![test](https://github.com/Prism99-collab/valsym-verify/actions/workflows/test.yml/badge.svg)](https://github.com/Prism99-collab/valsym-verify/actions/workflows/test.yml)
+[![test](https://github.com/Prism99-collab/GBD-verify/actions/workflows/test.yml/badge.svg)](https://github.com/Prism99-collab/GBD-verify/actions/workflows/test.yml)
 
-A Claude Code plugin that checks a change before you ship it. Type `/valsym` and it builds and tests the change, opens it the way a user would (browser, MCP client or the app itself), has a separate read-only reviewer go through the diff, fixes what holds up, and gives you a report like this:
+A Claude Code plugin that checks a change before you ship it. Type `/GBD_loop` in a git repo and it builds and tests what you changed, scans it for secrets and common security holes, opens it the way a user would (a browser for a website, an MCP client for an MCP server, the app itself for a desktop app), and hands the diff to a separate reviewer that can read files but not edit them. Then it fixes the problems that hold up when it rereads the code, checks the fixes, and gives you a report like this one:
 
 ![Example report](docs/example-report.png)
 
-That report comes from the demo repo in `evals/`, which has 10 planted problems. The [full page](docs/example-report.html) has a card for every finding with the code and the fix.
+The report opens with the verdict and the score, and shows how the score was worked out, so a 3.5 never needs explaining. Below that are a to-do list you can tick off (the ticks stay when you reopen the page), the score of your last runs, the checks that ran, and one card per problem with the real code, why it matters and the fix. The data in this example is made up; the [full page](docs/example-report.html) has every card.
 
 ## Does it find things?
 
-On the eval fixtures, with the reviewer on Sonnet:
+The `evals/` folder has two small repos. One has 10 planted problems, 4 of them serious enough to block a release. The other has a clean change with tests.
 
-| Fixture | Result |
+| Repo | Result (reviewer on Sonnet) |
 | --- | --- |
-| Seeded change, 10 planted defects (4 of them blockers) | 10 of 10 found, every blocker found, plus 2 real problems nobody planted |
-| Clean change, a small function with tests | 0 findings |
+| 10 planted problems | Found all 10, including all 4 blockers, with no false alarms. It also caught two safety checks the change had quietly removed, which nobody planted. The security scanner on its own caught all 5 planted security holes before the reviewer started. |
+| Clean change | Nothing reported. |
 
-Each review cost about 20k tokens. The reviewer rated one planted blocker (an update downloaded over HTTP) as major, and called the duplicated helper dead code without naming the original. Rerun them yourself with [evals/README.md](valsym-verify/evals/README.md). These are two small fixtures, not a benchmark.
+Two small repos are not a benchmark, so run them yourself: [GBD-verify/evals/README.md](GBD-verify/evals/README.md) explains how.
 
 ## Install
 
 ```
-/plugin marketplace add Prism99-collab/valsym-verify
-/plugin install valsym-verify@valsym
+/plugin marketplace add Prism99-collab/GBD-verify
+/plugin install GBD-verify@gbd
 ```
 
-Start a new session in a git repo and run `/valsym`. Needs Node 20+ and git.
+Start a new Claude Code session in a git repo and run `/GBD_loop`. You need Node 20 or newer and git.
 
-## Use
+Coming from `/valsym`? Uninstall `valsym-verify` first so you don't run two gates. Your `.valsym/config.json` is copied to `.gbd/config.json` the first time you run `/GBD_loop`, and you can delete the old folder after that.
 
-- `/valsym quick` while you work: static checks and a diff review, no app.
-- `/valsym` when a feature is done: adds build, tests and the live check.
-- `/valsym ship` before you push to main or release: adds the dependency audit and second opinions, and opens the ship gate for that exact code.
+## Which mode to run
 
-The ship gate is a hook that blocks `git push` to your default branch and `gh release create` until a ship run has passed. It never blocks feature branches, and it lets the command through if anything goes wrong. Turn it off with `"shipGate": false` in `.valsym/config.json`.
+| You type | When | What it adds |
+| --- | --- | --- |
+| `/GBD_loop quick` | While you work | Lint, type check, the security scan and a review of the diff on a smaller model. Nothing gets started. |
+| `/GBD_loop` | When a feature is done | Build, tests, the live check and a look at your local site for exposed files and loose CORS. |
+| `/GBD_loop ship` | Right before you push to main or publish a release | The whole repo instead of just the diff, your dependencies, your git history, release checks and a second review. A pass opens the ship gate. |
+| `/GBD_loop map` | When you want a map of the code | Only the code map. |
+| `/GBD_loop skip "reason"` | When you have to push without checking | Opens the gate and writes your reason to the log. |
 
-[How it works](docs/how-it-works.md) covers the steps, verdicts, rules, config and cost.
+## Two hooks that run on their own
+
+The ship gate stops `git push` to your main branch and `gh release create` until a ship run has passed for that exact code. Pushes to other branches always go through. If the hook itself fails, it lets the command run rather than lock you out.
+
+The guard asks you before Claude runs something that destroys work: `rm -rf` on anything other than build folders like `node_modules` or `dist`, a force push, `git reset --hard`, `DROP TABLE`, a migration reset, `terraform destroy` and similar. Text inside a commit message doesn't set it off. Set `"guard": false` in `.gbd/config.json` to turn it off for one repo.
+
+[How it works](docs/how-it-works.md) covers each step, the scoring, the settings and what it costs.
 
 ## License
 

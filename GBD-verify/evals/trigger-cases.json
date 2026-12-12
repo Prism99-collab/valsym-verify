@@ -1,0 +1,31 @@
+{
+  "should_trigger": [
+    "verify my changes before I push",
+    "/GBD_loop ship",
+    "is this ready to ship?",
+    "check the code we wrote today for security issues and slop",
+    "run the verification loop on my-app",
+    "before I make the GitHub release, check everything",
+    "review my diff and fix anything bad",
+    "test the MCP server we just built, live",
+    "make sure the website works before I deploy",
+    "do a quality pass on this project",
+    "any dead code or AI slop in what we changed?",
+    "give me the code map of this repo"
+  ],
+  "should_not_trigger": [
+    "explain what this function does",
+    "add a dark mode toggle to the settings page",
+    "write a README for this project",
+    "what is the difference between WPF and WinUI?",
+    "rename the variable userId to accountId",
+    "set up a new Vite project",
+    "how do I create a GitHub release?",
+    "translate this error message",
+    "write unit tests for the parser",
+    "summarise the last 5 commits",
+    "fix the typo on line 12",
+    "what does CORS mean?"
+  ],
+  "pass_bar": "at least 11 of 12 in each list"
+}

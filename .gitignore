@@ -1,5 +1,7 @@
 node_modules/
-.valsym/
-valsym-fixtures/
+.gbd/
+gbd-fixtures/
 .playwright-mcp/
 *.log
+.env
+.env.*

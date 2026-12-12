@@ -1,0 +1,10 @@
+{
+  "name": "GBD-verify",
+  "version": "2.0.0",
+  "description": "/GBD_loop checks a change before it ships: build, tests, a security scan, a live check in the browser or app, a read-only review of the diff, a capped fix loop and a report you can read in a minute. It also asks before destructive commands.",
+  "author": { "name": "Prism99-collab" },
+  "homepage": "https://github.com/Prism99-collab/GBD-verify",
+  "repository": "https://github.com/Prism99-collab/GBD-verify",
+  "license": "MIT",
+  "keywords": ["verification", "code-review", "security", "quality", "release"]
+}
